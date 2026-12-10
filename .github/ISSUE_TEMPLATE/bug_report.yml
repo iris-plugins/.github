@@ -1,0 +1,59 @@
+name: 问题报告 · Bug report
+description: 插件出错、崩溃或行为不符合预期 · Something in this plugin is broken
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先确认问题出在插件本身。播放器本体的问题请到 [Alpenl/iris](https://github.com/Alpenl/iris/issues)；安全漏洞请按 [安全政策](https://github.com/iris-plugins/.github/blob/main/SECURITY.md) 私下报告。
+        Player issues go to [Alpenl/iris](https://github.com/Alpenl/iris/issues). Report security issues privately.
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 · What happened
+      description: 实际看到的现象，以及你期望的结果。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 · Steps to reproduce
+      placeholder: |
+        1. 打开…
+        2. 点击…
+        3. 看到…
+    validations:
+      required: true
+  - type: input
+    id: iris-version
+    attributes:
+      label: Iris 版本 · Iris version
+      description: 设置 → 关于
+      placeholder: v0.0.26
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: 插件版本 · Plugin version
+      description: 设置 → 插件 → 已安装 → 插件详情
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: 系统 · OS
+      multiple: true
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Windows
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 运行诊断日志 · Diagnostics log
+      description: 插件详情页「运行诊断」里的日志（已脱敏）。贴之前再检查一遍，不要包含 Cookie、令牌等凭据。
+      render: text
