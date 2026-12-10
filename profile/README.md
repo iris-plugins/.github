@@ -23,13 +23,20 @@
 
 ## 插件与主题
 
-| 插件 | 类型 | 说明 | 版本 |
-|---|:-:|---|:-:|
-| 📺&nbsp;**[哔哩哔哩](https://github.com/iris-plugins/iris-plugin-bilibili)** | 片源 | 扫码登录；推荐、热门、动态、收藏、番剧、直播；DASH 画质与编码选流，CC 字幕与实时弹幕，断点续播 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-bilibili?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-bilibili/releases/latest) |
-| 🎬&nbsp;**[红果短剧](https://github.com/iris-plugins/iris-plugin-hongguo)** | 片源 | 海报片库、榜单与分类；全集选集与续播；竖屏 / 横屏 / 沉浸三套刷剧预设，扫码登录同步收藏 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-hongguo?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-hongguo/releases/latest) |
-| ▶️&nbsp;**[YouTube](https://github.com/iris-plugins/iris-plugin-youtube)** | 片源 | 链接直达播放，最高 4K60；直播、多语言字幕、章节与 SponsorBlock 片段跳过 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-youtube?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-youtube/releases/latest) |
-| ☁️&nbsp;**[百度网盘](https://github.com/iris-plugins/iris-plugin-baidupan)** | 片源 | 扫码 / Cookie / OAuth 登录；全盘目录与视频、照片、音频分类；原画直链与转码 HLS 切换，同目录字幕自动挂载 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-baidupan?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-baidupan/releases/latest) |
-| 🎨&nbsp;**[Slate&nbsp;极简](https://github.com/iris-plugins/iris-plugin-slate)** | 主题 | 冷灰直角深色主题，纯声明式，不运行任何插件代码 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-slate?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-slate/releases/latest) |
+### 片源
+
+| 插件 | 能做什么 | 版本 |
+|---|---|:-:|
+| 📺&nbsp;**[哔哩哔哩](https://github.com/iris-plugins/iris-plugin-bilibili)** | 扫码登录；推荐、热门、动态、收藏、番剧、直播；DASH 画质与编码选流，CC 字幕与实时弹幕，断点续播 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-bilibili?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-bilibili/releases/latest) |
+| 🎬&nbsp;**[红果短剧](https://github.com/iris-plugins/iris-plugin-hongguo)** | 海报片库、榜单与分类；全集选集与续播；竖屏 / 横屏 / 沉浸三套刷剧预设，扫码登录同步收藏 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-hongguo?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-hongguo/releases/latest) |
+| ▶️&nbsp;**[YouTube](https://github.com/iris-plugins/iris-plugin-youtube)** | 链接直达播放，最高 4K60；直播、多语言字幕、章节与 SponsorBlock 片段跳过 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-youtube?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-youtube/releases/latest) |
+| ☁️&nbsp;**[百度网盘](https://github.com/iris-plugins/iris-plugin-baidupan)** | 扫码 / Cookie / OAuth 登录；全盘目录与视频、照片、音频分类；原画直链与转码 HLS 切换，同目录字幕自动挂载 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-baidupan?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-baidupan/releases/latest) |
+
+### 主题
+
+| 主题 | 风格 | 版本 |
+|---|---|:-:|
+| 🎨&nbsp;**[Slate&nbsp;极简](https://github.com/iris-plugins/iris-plugin-slate)** | 冷灰直角深色主题，纯声明式，不运行任何插件代码 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-slate?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-slate/releases/latest) |
 
 ## 安装
 
