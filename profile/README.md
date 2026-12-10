@@ -13,7 +13,9 @@
 [![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-1F2430?style=flat-square)](https://alpenl.github.io/iris-website/guide/install/)
 [![Docs](https://img.shields.io/badge/docs-iris--website-1F2430?style=flat-square)](https://alpenl.github.io/iris-website/)
 
-**[官网](https://alpenl.github.io/iris-website/)** · **[安装插件](https://alpenl.github.io/iris-website/guide/plugins/)** · **[开发文档](https://alpenl.github.io/iris-website/plugins/overview/)** · **[Iris 主仓库](https://github.com/Alpenl/iris)** · **[English](#english)**
+**[官网](https://alpenl.github.io/iris-website/)** · **[安装插件](https://alpenl.github.io/iris-website/guide/plugins/)** · **[开发文档](https://alpenl.github.io/iris-website/plugins/overview/)** · **[Iris 主仓库](https://github.com/Alpenl/iris)**
+
+<sub>简体中文 · <a href="https://github.com/iris-plugins/.github/blob/main/profile/README.en.md">English</a></sub>
 
 </div>
 
@@ -27,34 +29,34 @@
 
 | 插件 | 能做什么 | 版本 |
 |---|---|:-:|
-| 📺&nbsp;**[哔哩哔哩](https://github.com/iris-plugins/iris-plugin-bilibili)** | 扫码登录；推荐、热门、动态、收藏、番剧、直播；DASH 画质与编码选流，CC 字幕与实时弹幕，断点续播 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-bilibili?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-bilibili/releases/latest) |
-| 🎬&nbsp;**[红果短剧](https://github.com/iris-plugins/iris-plugin-hongguo)** | 海报片库、榜单与分类；全集选集与续播；竖屏 / 横屏 / 沉浸三套刷剧预设，扫码登录同步收藏 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-hongguo?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-hongguo/releases/latest) |
-| ▶️&nbsp;**[YouTube](https://github.com/iris-plugins/iris-plugin-youtube)** | 链接直达播放，最高 4K60；直播、多语言字幕、章节与 SponsorBlock 片段跳过 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-youtube?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-youtube/releases/latest) |
-| ☁️&nbsp;**[百度网盘](https://github.com/iris-plugins/iris-plugin-baidupan)** | 扫码 / Cookie / OAuth 登录；全盘目录与视频、照片、音频分类；原画直链与转码 HLS 切换，同目录字幕自动挂载 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-baidupan?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-baidupan/releases/latest) |
+| **[哔哩哔哩](https://github.com/iris-plugins/iris-plugin-bilibili)** | 扫码登录；推荐、热门、动态、收藏、番剧、直播；DASH 画质与编码选流，CC 字幕与实时弹幕，断点续播 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-bilibili?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-bilibili/releases/latest) |
+| **[红果短剧](https://github.com/iris-plugins/iris-plugin-hongguo)** | 海报片库、榜单与分类；全集选集与续播；竖屏 / 横屏 / 沉浸三套刷剧预设，扫码登录同步收藏 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-hongguo?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-hongguo/releases/latest) |
+| **[YouTube](https://github.com/iris-plugins/iris-plugin-youtube)** | 链接直达播放，最高 4K60；直播、多语言字幕、章节与 SponsorBlock 片段跳过 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-youtube?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-youtube/releases/latest) |
+| **[百度网盘](https://github.com/iris-plugins/iris-plugin-baidupan)** | 扫码 / Cookie / OAuth 登录；全盘目录与视频、照片、音频分类；原画直链与转码 HLS 切换，同目录字幕自动挂载 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-baidupan?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-baidupan/releases/latest) |
 
 ### 主题
 
 | 主题 | 风格 | 版本 |
 |---|---|:-:|
-| 🎨&nbsp;**[Slate&nbsp;极简](https://github.com/iris-plugins/iris-plugin-slate)** | 冷灰直角深色主题，纯声明式，不运行任何插件代码 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-slate?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-slate/releases/latest) |
+| **[Slate&nbsp;极简](https://github.com/iris-plugins/iris-plugin-slate)** | 冷灰直角深色主题，纯声明式，不运行任何插件代码 | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-slate?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-slate/releases/latest) |
 
 ## 安装
 
 打开 Iris 的 **设置 → 插件 → 发现**：
 
-- **社区目录**：直接在列表里点「安装」。
-- **GitHub 仓库…**：输入 `iris-plugins/<仓库名>`，例如 `iris-plugins/iris-plugin-bilibili`。不锁定版本时会在后台自动更新。
-- **本地安装包…**：从仓库的 Releases 下载 `.irisplugin` 后选择它。
+- **社区目录**：直接在列表里点「安装…」。
+- **手动安装 → GitHub 仓库…**：输入 `iris-plugins/<仓库名>`，例如 `iris-plugins/iris-plugin-bilibili`。不锁定版本时会在后台自动更新。
+- **手动安装 → 本地安装包…**：从仓库的 Releases 下载 `.irisplugin` 后选择它。
 
 ## 为什么可以放心装
 
 | 保障 | 怎么做到的 |
 |---|---|
-| 🧱&nbsp;**沙箱运行** | 插件编译成 WebAssembly，只能调用 Iris 开放的接口，碰不到你的文件和其他进程；内存、存储、请求都有配额。 |
-| 🔏&nbsp;**完整性校验** | 安装包按 Release 里的 `SHA256SUMS` 流式校验，摘要对不上就拒绝安装。 |
-| 🛂&nbsp;**权限先审后用** | 安装时弹出系统原生的权限审核；更新若要新权限，会重新请你确认。 |
-| 🌐&nbsp;**网络受控** | 请求由 Iris 代发，访问范围由插件声明、经你审核；局域网地址需要你单独授权。 |
-| 🔑&nbsp;**凭据隔离** | 登录信息存进系统凭据库（macOS 钥匙串 / Windows 凭据管理器），不写明文；日志统一脱敏。 |
+| **沙箱运行** | 插件编译成 WebAssembly，只能调用 Iris 开放的接口，碰不到你的文件和其他进程；内存、存储、请求都有配额。 |
+| **完整性校验** | 安装包按 Release 里的 `SHA256SUMS` 流式校验，摘要对不上就拒绝安装。 |
+| **权限先审后用** | 安装时弹出系统原生的权限审核；更新若要新权限，会重新请你确认。 |
+| **网络受控** | 请求由 Iris 代发，访问范围由插件声明、经你审核；局域网地址需要你单独授权。 |
+| **凭据隔离** | 登录信息存进系统凭据库（macOS 钥匙串 / Windows 凭据管理器），不写明文；日志统一脱敏。 |
 
 ## 开发插件
 
@@ -75,19 +77,6 @@
 
 <br>
 
-<a id="english"></a>
-
-## English
-
-**Iris Plugins** hosts community plugins and themes for [Iris](https://github.com/Alpenl/iris), an mpv-based photo, video and audio player for macOS and Windows. Each plugin lives in its own repository, compiles to WebAssembly and runs in a sandbox only after you approve its permissions.
-
-- **Install** — in Iris open *Settings → Plugins → Discover*, then pick one from the community directory, or choose *GitHub repository…* and enter `iris-plugins/<repo>`. Unpinned installs update automatically.
-- **Trust model** — Wasm sandbox with resource quotas, SHA-256 verified packages, native permission review on install and on any permission increase, host-mediated networking scoped by the manifest you review, and credentials kept in the system keychain.
-- **Build your own** — [Rust quickstart](https://alpenl.github.io/iris-website/en/plugins/rust-quickstart/) · [Theme quickstart](https://alpenl.github.io/iris-website/en/plugins/theme-quickstart/) · [Manifest reference](https://alpenl.github.io/iris-website/en/reference/manifest/) · [Publishing](https://alpenl.github.io/iris-website/en/plugins/publish/) · [Contributing](https://github.com/iris-plugins/.github/blob/main/CONTRIBUTING.md)
-- **Report a vulnerability** privately — see the [security policy](https://github.com/iris-plugins/.github/blob/main/SECURITY.md).
-
-<br>
-
 <div align="center">
-<sub>每个仓库按各自的许可证发布 · Each repository is released under its own license.</sub>
+<sub>每个仓库按各自的许可证发布</sub>
 </div>
