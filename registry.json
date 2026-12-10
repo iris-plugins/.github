@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-10",
+  "entries": [
+    {
+      "id": "community.bilibili",
+      "name": "哔哩哔哩 (BiliSail)",
+      "name_en": "Bilibili (BiliSail)",
+      "summary": "B站 Wasm 沙箱插件：扫码/Cookie 登录，推荐/热门/动态/收藏/番剧/历史/直播浏览、DASH 选流、CC 字幕与实时弹幕。",
+      "summary_en": "Bilibili Wasm plugin: QR/Cookie sign-in, feeds, favorites, bangumi, history, live streams, DASH, subtitles, and danmaku.",
+      "kind": "source",
+      "github_spec": "iris-plugins/iris-plugin-bilibili",
+      "author": "Iris Community",
+      "tags": [
+        "bilibili",
+        "video",
+        "live",
+        "danmaku"
+      ],
+      "homepage": "https://github.com/iris-plugins/iris-plugin-bilibili",
+      "min_iris_version": "0.0.27",
+      "permissions_hint": [
+        "media_source",
+        "url_resolver",
+        "media_enhance",
+        "net_http",
+        "secrets",
+        "ui_sidebar",
+        "ui_overlay"
+      ],
+      "api_version": "0.0.1"
+    },
+    {
+      "id": "hongguo.drama",
+      "name": "红果短剧",
+      "name_en": "Hongguo Drama",
+      "summary": "红果短剧 Wasm 沙箱插件：热门榜单、分类片库、全集剧集浏览与安全剧集直连播放。",
+      "summary_en": "Hongguo Drama Wasm plugin: trending charts, genre catalog, full-series episode browsing, and sandboxed direct playback.",
+      "kind": "source",
+      "github_spec": "iris-plugins/iris-plugin-hongguo",
+      "author": "Iris Community",
+      "tags": [
+        "hongguo",
+        "drama",
+        "short-video",
+        "series"
+      ],
+      "homepage": "https://github.com/iris-plugins/iris-plugin-hongguo",
+      "min_iris_version": "0.0.27",
+      "permissions_hint": [
+        "net_http",
+        "media_source",
+        "read_state",
+        "control_playback",
+        "ui_theme",
+        "ui_sidebar",
+        "ui_modal",
+        "ui_status",
+        "ui_toolbar",
+        "ui_overlay",
+        "notifications"
+      ],
+      "api_version": "0.0.1"
+    },
+    {
+      "id": "community.youtube",
+      "name": "YouTube",
+      "name_en": "YouTube",
+      "summary": "YouTube Wasm 沙箱插件：InnerTube 与 Piped/Invidious 代理，4K60 AV1/VP9 与直播、字幕、章节与 SponsorBlock 跳过。",
+      "summary_en": "YouTube Wasm plugin: InnerTube and Piped/Invidious backends, 4K60 AV1/VP9 & live streams, subtitles, chapters, and SponsorBlock.",
+      "kind": "source",
+      "github_spec": "iris-plugins/iris-plugin-youtube",
+      "author": "Iris Community",
+      "tags": [
+        "youtube",
+        "video",
+        "live",
+        "sponsorblock"
+      ],
+      "homepage": "https://github.com/iris-plugins/iris-plugin-youtube",
+      "min_iris_version": "0.0.27",
+      "permissions_hint": [
+        "media_source",
+        "url_resolver",
+        "media_enhance",
+        "net_http",
+        "secrets",
+        "ui_sidebar"
+      ],
+      "api_version": "0.0.1"
+    },
+    {
+      "id": "community.baidupan",
+      "name": "百度网盘",
+      "name_en": "Baidu Netdisk",
+      "summary": "百度网盘 Wasm 沙箱插件：扫码/Cookie/OAuth 登录，全盘目录、视频/照片/音频分类浏览、原画直链与转码 HLS 切换。",
+      "summary_en": "Baidu Netdisk Wasm plugin: QR/Cookie/OAuth sign-in, full drive browsing, video/photo/audio views, direct and HLS playback.",
+      "kind": "source",
+      "github_spec": "iris-plugins/iris-plugin-baidupan",
+      "author": "Iris Community",
+      "tags": [
+        "baidupan",
+        "cloud",
+        "video",
+        "photo"
+      ],
+      "homepage": "https://github.com/iris-plugins/iris-plugin-baidupan",
+      "min_iris_version": "0.0.27",
+      "permissions_hint": [
+        "media_source",
+        "media_enhance",
+        "net_http",
+        "secrets",
+        "ui_sidebar"
+      ],
+      "api_version": "0.0.1"
+    },
+    {
+      "id": "community.slate",
+      "name": "Slate 极简主题",
+      "name_en": "Slate Minimal Theme",
+      "summary": "纯声明式深石板配色主题、极简悬浮播控预设与统一几何 SVG 图标包，不执行 Guest 代码。",
+      "summary_en": "Declarative dark slate visual theme, minimal floating player preset, and crisp geometric static SVG icon pack, zero Guest code.",
+      "kind": "theme",
+      "github_spec": "iris-plugins/iris-plugin-slate",
+      "author": "Iris Community",
+      "tags": [
+        "theme",
+        "preset",
+        "minimal",
+        "declarative"
+      ],
+      "homepage": "https://github.com/iris-plugins/iris-plugin-slate",
+      "min_iris_version": "0.0.27",
+      "permissions_hint": [
+        "ui_theme"
+      ],
+      "api_version": "0.0.1"
+    }
+  ]
+}
