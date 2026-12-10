@@ -8,12 +8,12 @@
 <br>
 
 [![Iris](https://img.shields.io/github/v/release/Alpenl/iris?style=flat-square&label=Iris&color=FF703B)](https://github.com/Alpenl/iris/releases/latest)
-[![Plugin protocol](https://img.shields.io/badge/plugin%20protocol-2-1F2430?style=flat-square)](https://alpenl.github.io/iris-website/plugins/overview/)
-[![Runtime](https://img.shields.io/badge/runtime-WebAssembly-654FF0?style=flat-square&logo=webassembly&logoColor=white)](https://alpenl.github.io/iris-website/plugins/overview/)
-[![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-1F2430?style=flat-square)](https://alpenl.github.io/iris-website/guide/install/)
-[![Docs](https://img.shields.io/badge/docs-iris--website-1F2430?style=flat-square)](https://alpenl.github.io/iris-website/)
+[![Plugin protocol](https://img.shields.io/badge/plugin%20protocol-2-1F2430?style=flat-square)](https://iris-plugins.github.io/iris-website/plugins/overview/)
+[![Runtime](https://img.shields.io/badge/runtime-WebAssembly-654FF0?style=flat-square&logo=webassembly&logoColor=white)](https://iris-plugins.github.io/iris-website/plugins/overview/)
+[![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-1F2430?style=flat-square)](https://iris-plugins.github.io/iris-website/guide/install/)
+[![Docs](https://img.shields.io/badge/docs-iris--website-1F2430?style=flat-square)](https://iris-plugins.github.io/iris-website/)
 
-**[官网](https://alpenl.github.io/iris-website/)** · **[安装插件](https://alpenl.github.io/iris-website/guide/plugins/)** · **[开发文档](https://alpenl.github.io/iris-website/plugins/overview/)** · **[Iris 主仓库](https://github.com/Alpenl/iris)**
+**[官网](https://iris-plugins.github.io/iris-website/)** · **[安装插件](https://iris-plugins.github.io/iris-website/guide/plugins/)** · **[开发文档](https://iris-plugins.github.io/iris-website/plugins/overview/)** · **[Iris 主仓库](https://github.com/Alpenl/iris)**
 
 <sub>简体中文 · <a href="https://github.com/iris-plugins/.github/blob/main/profile/README.en.md">English</a></sub>
 
@@ -62,12 +62,14 @@
 
 | 想做什么 | 从这里开始 |
 |---|---|
-| 片源、工具类插件（Rust → Wasm） | [Rust 快速上手](https://alpenl.github.io/iris-website/plugins/rust-quickstart/) |
-| 纯主题，不写代码 | [主题快速上手](https://alpenl.github.io/iris-website/plugins/theme-quickstart/) · 参考 [Slate](https://github.com/iris-plugins/iris-plugin-slate) |
-| 查清单字段与权限 | [`plugin.json` 参考](https://alpenl.github.io/iris-website/reference/manifest/) |
-| 打包、发布、自动更新 | [发布指南](https://alpenl.github.io/iris-website/plugins/publish/) |
+| 片源、工具类插件（Rust → Wasm） | [Rust 快速上手](https://iris-plugins.github.io/iris-website/plugins/rust-quickstart/) |
+| 纯主题，不写代码 | [主题快速上手](https://iris-plugins.github.io/iris-website/plugins/theme-quickstart/) · 参考 [Slate](https://github.com/iris-plugins/iris-plugin-slate) |
+| 查清单字段与权限 | [`plugin.json` 参考](https://iris-plugins.github.io/iris-website/reference/manifest/) |
+| 打包、发布、自动更新 | [发布指南](https://iris-plugins.github.io/iris-website/plugins/publish/) |
 
 想让插件收录进本组织、出现在 Iris 的社区目录里，请阅读 [贡献指南](https://github.com/iris-plugins/.github/blob/main/CONTRIBUTING.md)。社区插件不能使用 `iris.*` 前缀，它留给官方插件。
+
+文档写错了或缺内容，欢迎到 [iris-website](https://github.com/iris-plugins/iris-website) 开 Issue 或直接提 PR。
 
 ## 反馈与支持
 

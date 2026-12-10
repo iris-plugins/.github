@@ -4,7 +4,7 @@ contact_links:
     url: https://github.com/Alpenl/iris/issues
     about: 播放、界面、安装与权限审核等宿主问题请到 Iris 主仓库反馈。
   - name: 使用文档 · Documentation
-    url: https://alpenl.github.io/iris-website/
+    url: https://iris-plugins.github.io/iris-website/
     about: 安装插件、开发插件与清单参考。
   - name: 安全漏洞 · Security vulnerability
     url: https://github.com/iris-plugins/.github/blob/main/SECURITY.md

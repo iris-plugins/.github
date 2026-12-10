@@ -8,12 +8,12 @@
 <br>
 
 [![Iris](https://img.shields.io/github/v/release/Alpenl/iris?style=flat-square&label=Iris&color=FF703B)](https://github.com/Alpenl/iris/releases/latest)
-[![Plugin protocol](https://img.shields.io/badge/plugin%20protocol-2-1F2430?style=flat-square)](https://alpenl.github.io/iris-website/en/plugins/overview/)
-[![Runtime](https://img.shields.io/badge/runtime-WebAssembly-654FF0?style=flat-square&logo=webassembly&logoColor=white)](https://alpenl.github.io/iris-website/en/plugins/overview/)
-[![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-1F2430?style=flat-square)](https://alpenl.github.io/iris-website/en/guide/install/)
-[![Docs](https://img.shields.io/badge/docs-iris--website-1F2430?style=flat-square)](https://alpenl.github.io/iris-website/en/)
+[![Plugin protocol](https://img.shields.io/badge/plugin%20protocol-2-1F2430?style=flat-square)](https://iris-plugins.github.io/iris-website/en/plugins/overview/)
+[![Runtime](https://img.shields.io/badge/runtime-WebAssembly-654FF0?style=flat-square&logo=webassembly&logoColor=white)](https://iris-plugins.github.io/iris-website/en/plugins/overview/)
+[![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-1F2430?style=flat-square)](https://iris-plugins.github.io/iris-website/en/guide/install/)
+[![Docs](https://img.shields.io/badge/docs-iris--website-1F2430?style=flat-square)](https://iris-plugins.github.io/iris-website/en/)
 
-**[Website](https://alpenl.github.io/iris-website/en/)** · **[Installing plugins](https://alpenl.github.io/iris-website/en/guide/plugins/)** · **[Developer docs](https://alpenl.github.io/iris-website/en/plugins/overview/)** · **[Iris repository](https://github.com/Alpenl/iris)**
+**[Website](https://iris-plugins.github.io/iris-website/en/)** · **[Installing plugins](https://iris-plugins.github.io/iris-website/en/guide/plugins/)** · **[Developer docs](https://iris-plugins.github.io/iris-website/en/plugins/overview/)** · **[Iris repository](https://github.com/Alpenl/iris)**
 
 <sub><a href="https://github.com/iris-plugins">简体中文</a> · English</sub>
 
@@ -62,12 +62,14 @@ In Iris, open **Settings → Plugins → Discover**:
 
 | You want to | Start here |
 |---|---|
-| Write a source or tool plugin (Rust → Wasm) | [Rust quickstart](https://alpenl.github.io/iris-website/en/plugins/rust-quickstart/) |
-| Make a theme without code | [Theme quickstart](https://alpenl.github.io/iris-website/en/plugins/theme-quickstart/) · see [Slate](https://github.com/iris-plugins/iris-plugin-slate) |
-| Look up manifest fields and permissions | [`plugin.json` reference](https://alpenl.github.io/iris-website/en/reference/manifest/) |
-| Package, publish and ship updates | [Publishing guide](https://alpenl.github.io/iris-website/en/plugins/publish/) |
+| Write a source or tool plugin (Rust → Wasm) | [Rust quickstart](https://iris-plugins.github.io/iris-website/en/plugins/rust-quickstart/) |
+| Make a theme without code | [Theme quickstart](https://iris-plugins.github.io/iris-website/en/plugins/theme-quickstart/) · see [Slate](https://github.com/iris-plugins/iris-plugin-slate) |
+| Look up manifest fields and permissions | [`plugin.json` reference](https://iris-plugins.github.io/iris-website/en/reference/manifest/) |
+| Package, publish and ship updates | [Publishing guide](https://iris-plugins.github.io/iris-website/en/plugins/publish/) |
 
 To have your plugin join this organization and the Iris community directory, read the [contributing guide](https://github.com/iris-plugins/.github/blob/main/CONTRIBUTING.md). Community plugins cannot use the `iris.*` ID prefix, which is reserved for official plugins.
+
+Found a mistake or a gap in the docs? Open an issue or a pull request in [iris-website](https://github.com/iris-plugins/iris-website).
 
 ## Feedback and support
 
