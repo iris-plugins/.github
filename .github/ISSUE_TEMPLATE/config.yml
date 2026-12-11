@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: 想法、插件需求与提问 · Ideas, plugin requests and questions
+    url: https://github.com/iris-plugins/.github/discussions
+    about: 想要什么插件、开发时卡住了，都可以到讨论区发帖。
   - name: 播放器本体问题 · Iris player issues
     url: https://github.com/Alpenl/iris/issues
     about: 播放、界面、安装与权限审核等宿主问题请到 Iris 主仓库反馈。

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-11",
   "entries": [
     {
       "id": "community.bilibili",
@@ -10,7 +10,7 @@
       "summary_en": "Bilibili Wasm plugin: 3-tab sidebar, QR/Cookie sign-in, WBI signing, DASH streams, CC/AI subtitles, chapters, and live danmaku.",
       "kind": "source",
       "github_spec": "iris-plugins/iris-plugin-bilibili",
-      "author": "Iris Community",
+      "author": "Alpenl",
       "tags": [
         "bilibili",
         "video",
@@ -43,7 +43,7 @@
       "summary_en": "Hongguo short-drama Wasm plugin: 3-tab sidebar, QR sync, portrait/landscape layout, encrypted MP4 streaming, and top timed danmaku.",
       "kind": "source",
       "github_spec": "iris-plugins/iris-plugin-hongguo",
-      "author": "Community",
+      "author": "Alpenl",
       "tags": [
         "drama",
         "video",
@@ -75,7 +75,7 @@
       "summary_en": "YouTube Wasm plugin: InnerTube and Piped/Invidious backends, 4K60 AV1/VP9 & live streams, subtitles, chapters, and SponsorBlock.",
       "kind": "source",
       "github_spec": "iris-plugins/iris-plugin-youtube",
-      "author": "Iris Community",
+      "author": "Alpenl",
       "tags": [
         "youtube",
         "video",
@@ -106,7 +106,7 @@
       "summary_en": "Baidu Netdisk Wasm plugin: QR/Cookie/OAuth sign-in, full drive browsing, direct and HLS playback, and auto-mounted subtitles.",
       "kind": "source",
       "github_spec": "iris-plugins/iris-plugin-baidupan",
-      "author": "Iris Community",
+      "author": "Alpenl",
       "tags": [
         "baidupan",
         "cloud",
@@ -136,7 +136,7 @@
       "summary_en": "Minimal dark theme with cool gray tones and sharp corners, paired with Floating chrome. Inspired by Zed; unofficial.",
       "kind": "theme",
       "github_spec": "iris-plugins/iris-plugin-slate",
-      "author": "Iris Community",
+      "author": "Alpenl",
       "tags": [
         "theme",
         "dark",
