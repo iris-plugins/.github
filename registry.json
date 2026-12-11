@@ -58,6 +58,7 @@
         "media_source",
         "read_state",
         "control_playback",
+        "secrets",
         "ui_theme",
         "ui_sidebar",
         "ui_modal",
