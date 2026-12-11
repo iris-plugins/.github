@@ -62,12 +62,19 @@
 
 | 想做什么 | 从这里开始 |
 |---|---|
-| 片源、工具类插件（Rust → Wasm） | [Rust 快速上手](https://iris-plugins.github.io/iris-website/plugins/rust-quickstart/) |
-| 纯主题，不写代码 | [主题快速上手](https://iris-plugins.github.io/iris-website/plugins/theme-quickstart/) · 参考 [Slate](https://github.com/iris-plugins/iris-plugin-slate) |
+| 片源、工具类插件（Rust → Wasm） | [iris-plugin-template](https://github.com/iris-plugins/iris-plugin-template)「Use this template」 · [Rust 快速上手](https://iris-plugins.github.io/iris-website/plugins/rust-quickstart/) |
+| 纯主题，不写代码 | [iris-theme-template](https://github.com/iris-plugins/iris-theme-template)「Use this template」 · [主题快速上手](https://iris-plugins.github.io/iris-website/plugins/theme-quickstart/) · 参考 [Slate](https://github.com/iris-plugins/iris-plugin-slate) |
 | 查清单字段与权限 | [`plugin.json` 参考](https://iris-plugins.github.io/iris-website/reference/manifest/) |
 | 打包、发布、自动更新 | [发布指南](https://iris-plugins.github.io/iris-website/plugins/publish/) |
 
-想让插件收录进本组织、出现在 Iris 的社区目录里，请阅读 [贡献指南](https://github.com/iris-plugins/.github/blob/main/CONTRIBUTING.md)。社区插件不能使用 `iris.*` 前缀，它留给官方插件。
+仓库放在你自己的账号下就行。想出现在 Iris 的社区目录里，给本仓库的 `registry.json` 提一个 PR，不需要把仓库转进组织，详见 [贡献指南](https://github.com/iris-plugins/.github/blob/main/CONTRIBUTING.md)。社区插件不能使用 `iris.*` 前缀，它留给官方插件。
+
+## 一起参与
+
+- **想要什么插件、有什么想法**：到 [讨论区](https://github.com/iris-plugins/.github/discussions) 发帖。
+- **想动手**：带 [`good first issue`](https://github.com/search?q=org%3Airis-plugins+label%3A%22good+first+issue%22+state%3Aopen&type=issues) 标签的 Issue 可以直接认领。
+- **想长期维护**：组织里的插件目前只有一位维护者，哔哩哔哩和 YouTube 插件正在招募共同维护者，见 [贡献指南](https://github.com/iris-plugins/.github/blob/main/CONTRIBUTING.md#一起维护现有插件)。
+- **不写代码**：补英文翻译、改文档、在新版本上实机验证都很有用。
 
 文档写错了或缺内容，欢迎到 [iris-website](https://github.com/iris-plugins/iris-website) 开 Issue 或直接提 PR。
 

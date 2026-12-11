@@ -62,12 +62,19 @@ In Iris, open **Settings → Plugins → Discover**:
 
 | You want to | Start here |
 |---|---|
-| Write a source or tool plugin (Rust → Wasm) | [Rust quickstart](https://iris-plugins.github.io/iris-website/en/plugins/rust-quickstart/) |
-| Make a theme without code | [Theme quickstart](https://iris-plugins.github.io/iris-website/en/plugins/theme-quickstart/) · see [Slate](https://github.com/iris-plugins/iris-plugin-slate) |
+| Write a source or tool plugin (Rust → Wasm) | [iris-plugin-template](https://github.com/iris-plugins/iris-plugin-template) ("Use this template") · [Rust quickstart](https://iris-plugins.github.io/iris-website/en/plugins/rust-quickstart/) |
+| Make a theme without code | [iris-theme-template](https://github.com/iris-plugins/iris-theme-template) ("Use this template") · [Theme quickstart](https://iris-plugins.github.io/iris-website/en/plugins/theme-quickstart/) · see [Slate](https://github.com/iris-plugins/iris-plugin-slate) |
 | Look up manifest fields and permissions | [`plugin.json` reference](https://iris-plugins.github.io/iris-website/en/reference/manifest/) |
 | Package, publish and ship updates | [Publishing guide](https://iris-plugins.github.io/iris-website/en/plugins/publish/) |
 
-To have your plugin join this organization and the Iris community directory, read the [contributing guide](https://github.com/iris-plugins/.github/blob/main/CONTRIBUTING.md). Community plugins cannot use the `iris.*` ID prefix, which is reserved for official plugins.
+Keep the repository in your own account. To appear in the Iris community directory, open a PR against `registry.json` in this repository; there is no need to transfer the repository. See the [contributing guide](https://github.com/iris-plugins/.github/blob/main/CONTRIBUTING.md). Community plugins cannot use the `iris.*` ID prefix, which is reserved for official plugins.
+
+## Get involved
+
+- **Ideas and requests**: post in [Discussions](https://github.com/iris-plugins/.github/discussions).
+- **Pick up work**: issues labelled [`good first issue`](https://github.com/search?q=org%3Airis-plugins+label%3A%22good+first+issue%22+state%3Aopen&type=issues) are open to claim.
+- **Maintain**: every plugin here currently has one maintainer; the Bilibili and YouTube plugins are looking for co-maintainers.
+- **No code needed**: translations, docs fixes and testing new releases all help.
 
 Found a mistake or a gap in the docs? Open an issue or a pull request in [iris-website](https://github.com/iris-plugins/iris-website).
 
