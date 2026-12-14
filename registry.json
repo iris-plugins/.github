@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-14",
   "entries": [
     {
       "id": "community.bilibili",
@@ -18,8 +18,8 @@
         "danmaku"
       ],
       "homepage": "https://github.com/iris-plugins/iris-plugin-bilibili",
-      "min_iris_version": "0.0.27",
-      "api_version": "0.0.1",
+      "min_iris_version": "0.0.41",
+      "api_version": "0.0.2",
       "permissions_hint": [
         "read_state",
         "media_source",
@@ -51,8 +51,8 @@
         "streaming"
       ],
       "homepage": "https://github.com/iris-plugins/iris-plugin-hongguo",
-      "min_iris_version": "0.0.27",
-      "api_version": "0.0.1",
+      "min_iris_version": "0.0.41",
+      "api_version": "0.0.2",
       "permissions_hint": [
         "net_http",
         "media_source",
@@ -84,8 +84,8 @@
         "sponsorblock"
       ],
       "homepage": "https://github.com/iris-plugins/iris-plugin-youtube",
-      "min_iris_version": "0.0.27",
-      "api_version": "0.0.1",
+      "min_iris_version": "0.0.41",
+      "api_version": "0.0.2",
       "permissions_hint": [
         "read_state",
         "media_source",
@@ -115,8 +115,8 @@
         "photo"
       ],
       "homepage": "https://github.com/iris-plugins/iris-plugin-baidupan",
-      "min_iris_version": "0.0.27",
-      "api_version": "0.0.1",
+      "min_iris_version": "0.0.41",
+      "api_version": "0.0.2",
       "permissions_hint": [
         "read_state",
         "media_source",
@@ -145,8 +145,8 @@
         "floating"
       ],
       "homepage": "https://github.com/iris-plugins/iris-plugin-slate",
-      "min_iris_version": "0.0.27",
-      "api_version": "0.0.1",
+      "min_iris_version": "0.0.41",
+      "api_version": "0.0.2",
       "permissions_hint": [
         "ui_theme"
       ]
