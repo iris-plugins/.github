@@ -23,6 +23,8 @@
 
 [Iris](https://github.com/Alpenl/iris) is an mpv-based photo, video and audio player for macOS and Windows. This organization hosts its community plugins and themes. Each plugin lives in its own repository, compiles to WebAssembly and runs in a sandbox, and only after you approve its permissions.
 
+Everything listed here needs **Iris v0.0.43** or later (plugin API `0.0.3`). After upgrading Iris, update your plugins in **Settings → Plugins**. Don't uninstall them first: updating keeps your accounts and settings.
+
 ## Plugins and themes
 
 ### Sources
@@ -64,6 +66,7 @@ In Iris, open **Settings → Plugins → Discover**:
 |---|---|
 | Write a source or tool plugin (Rust → Wasm) | [iris-plugin-template](https://github.com/iris-plugins/iris-plugin-template) ("Use this template") · [Rust quickstart](https://iris-plugins.github.io/iris-website/en/plugins/rust-quickstart/) |
 | Make a theme without code | [iris-theme-template](https://github.com/iris-plugins/iris-theme-template) ("Use this template") · [Theme quickstart](https://iris-plugins.github.io/iris-website/en/plugins/theme-quickstart/) · see [Slate](https://github.com/iris-plugins/iris-plugin-slate) |
+| Build a custom workbench, a complete window layout | [Workbench guide](https://iris-plugins.github.io/iris-website/en/plugins/workbench/), Iris v0.0.43 and later |
 | Look up manifest fields and permissions | [`plugin.json` reference](https://iris-plugins.github.io/iris-website/en/reference/manifest/) |
 | Package, publish and ship updates | [Publishing guide](https://iris-plugins.github.io/iris-website/en/plugins/publish/) |
 
@@ -80,6 +83,7 @@ Found a mistake or a gap in the docs? Open an issue or a pull request in [iris-w
 
 ## Feedback and support
 
+- A plugin stops Iris from starting: launch with `--safe-mode`, then disable or remove it. See [Troubleshooting](https://iris-plugins.github.io/iris-website/en/guide/troubleshooting/).
 - Problems with a plugin: open an issue in that plugin's repository.
 - Problems with the player itself: open an issue in [Alpenl/iris](https://github.com/Alpenl/iris/issues).
 - Security vulnerabilities: report them privately as described in the [security policy](https://github.com/iris-plugins/.github/blob/main/SECURITY.md), not in a public issue.

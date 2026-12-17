@@ -23,6 +23,8 @@
 
 [Iris](https://github.com/Alpenl/iris) 是基于 mpv 的跨平台照片、视频与音频播放器。这里是它的社区插件与主题：每个插件都是独立仓库，编译成 WebAssembly 在沙箱里运行，经你审核权限后才会启用。
 
+目前列出的插件和主题都要求 **Iris v0.0.43** 或更新版本（插件接口 `0.0.3`）。从旧版升级 Iris 后，先在 **设置 → 插件** 里更新插件，不用卸载重装，账号和设置会保留。
+
 ## 插件与主题
 
 ### 片源
@@ -64,6 +66,7 @@
 |---|---|
 | 片源、工具类插件（Rust → Wasm） | [iris-plugin-template](https://github.com/iris-plugins/iris-plugin-template)「Use this template」 · [Rust 快速上手](https://iris-plugins.github.io/iris-website/plugins/rust-quickstart/) |
 | 纯主题，不写代码 | [iris-theme-template](https://github.com/iris-plugins/iris-theme-template)「Use this template」 · [主题快速上手](https://iris-plugins.github.io/iris-website/plugins/theme-quickstart/) · 参考 [Slate](https://github.com/iris-plugins/iris-plugin-slate) |
+| 自定义工作台：换掉整个窗口的布局 | [工作台指南](https://iris-plugins.github.io/iris-website/plugins/workbench/)，Iris v0.0.43 起支持 |
 | 查清单字段与权限 | [`plugin.json` 参考](https://iris-plugins.github.io/iris-website/reference/manifest/) |
 | 打包、发布、自动更新 | [发布指南](https://iris-plugins.github.io/iris-website/plugins/publish/) |
 
@@ -80,6 +83,7 @@
 
 ## 反馈与支持
 
+- 插件让 Iris 打不开：用 `--safe-mode` 启动，再停用或卸载它，见 [故障排查](https://iris-plugins.github.io/iris-website/guide/troubleshooting/)。
 - 插件本身的问题：到对应插件仓库开 Issue。
 - 播放器本体的问题：到 [Alpenl/iris](https://github.com/Alpenl/iris/issues) 开 Issue。
 - 安全漏洞：请按 [安全政策](https://github.com/iris-plugins/.github/blob/main/SECURITY.md) 私下报告，不要公开开 Issue。

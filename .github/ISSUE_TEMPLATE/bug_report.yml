@@ -29,7 +29,7 @@ body:
     attributes:
       label: Iris 版本 · Iris version
       description: 设置 → 关于
-      placeholder: v0.0.26
+      placeholder: v0.0.43
     validations:
       required: true
   - type: input

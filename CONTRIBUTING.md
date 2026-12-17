@@ -28,6 +28,7 @@
 ## 写一个新插件或主题
 
 - 从模板开始：Rust 插件用 [iris-plugin-template](https://github.com/iris-plugins/iris-plugin-template)，纯主题用 [iris-theme-template](https://github.com/iris-plugins/iris-theme-template)。点「Use this template」建到**你自己的账号**下，不需要 clone Iris 仓库。
+- 当前插件接口是 `0.0.3`，对应 Iris v0.0.43。`plugin.json` 的 `api_version` 必须和 Iris 的接口版本完全一致，SDK 用 `iris-plugin-sdk = "0.0.3"`。从旧接口升级见 [插件开发概览](https://iris-plugins.github.io/iris-website/plugins/overview/)。
 - 想做什么插件还没想好：到 [讨论区](https://github.com/iris-plugins/.github/discussions) 看看大家想要什么，或者先发帖说说你的想法。
 - 写的过程中卡住了：在讨论区提问，或在 [iris-website](https://github.com/iris-plugins/iris-website) 开 Issue 指出文档哪里没讲清楚。
 
@@ -46,7 +47,7 @@
 
 流程：
 
-1. Fork 本仓库，在 `registry.json` 的 `entries` 末尾加一条记录（字段说明见 [社区目录规范](https://github.com/Alpenl/iris/blob/main/docs/PLUGIN_REGISTRY.md)），`author` 写你的名字或 GitHub 用户名，`permissions_hint` 照抄 `plugin.json` 里的 `permissions`。
+1. Fork 本仓库，在 `registry.json` 的 `entries` 末尾加一条记录（字段说明见 [社区目录规范](https://github.com/Alpenl/iris/blob/main/docs/PLUGIN_REGISTRY.md)），`author` 写你的名字或 GitHub 用户名，`permissions_hint` 照抄 `plugin.json` 里的 `permissions`，`api_version` 写 `0.0.3`，`min_iris_version` 写 `0.0.43`。
 2. 本地自查（可选，CI 也会跑）：
 
    ```bash
@@ -56,7 +57,7 @@
 3. 提 PR。CI 会按 Iris 的同一套规则校验字段，并检查仓库是公开的、有许可证、最新 Release 里有安装包和 `SHA256SUMS`。
 4. 维护者审核代码、权限和发布包，通过后合并，目录随即生效。
 
-之后你照常在自己的仓库里发版，用户会自动收到更新。更新若新增权限，用户会被重新询问。
+之后你照常在自己的仓库里发版，用户会自动收到更新。更新若新增权限，用户会被重新询问。插件接口升级后，发布新版时也要提 PR 更新目录里的 `api_version` 和 `min_iris_version`，否则 Iris 不让安装。
 
 说明：Iris v0.0.29 及更早的版本只显示 `iris-plugins` 组织下的条目，其余条目会被跳过，不影响整个目录；之后的版本显示全部条目。卡片上会显示仓库地址，`author` 只是署名，用户以仓库地址为准。
 
@@ -80,6 +81,6 @@
 
 - **Bugs**: open an issue in the plugin's repository with your Iris version, plugin version, OS and steps. Player bugs go to [Alpenl/iris](https://github.com/Alpenl/iris/issues). Security issues: see [SECURITY.md](SECURITY.md).
 - **Pull requests**: one change per PR; explain the problem, the fix and how you verified it. Run the tests and the reproducible package build first (see the repository README; usually `cargo test --locked` and `python3 -B package.py --locked --verify-reproducible`). Call out any permission or network-scope change.
-- **Writing a plugin or theme**: start from [iris-plugin-template](https://github.com/iris-plugins/iris-plugin-template) or [iris-theme-template](https://github.com/iris-plugins/iris-theme-template) ("Use this template", in your own account; no Iris checkout needed). Ideas and questions go to [Discussions](https://github.com/iris-plugins/.github/discussions).
-- **Listing it in the community directory**: keep the repository in your own account. Add an entry to [`registry.json`](registry.json) and open a PR; CI checks the fields with the same rules as Iris and checks that the repository is public, licensed and has a release with `<id>-v<version>.irisplugin` plus `SHA256SUMS`. Requirements: OSI license, an ID outside `iris.*`, least-privilege permissions, and a README listing features, permission rationale and verified platforms. Iris v0.0.29 and earlier only show entries under `iris-plugins`; later versions show all of them.
+- **Writing a plugin or theme**: start from [iris-plugin-template](https://github.com/iris-plugins/iris-plugin-template) or [iris-theme-template](https://github.com/iris-plugins/iris-theme-template) ("Use this template", in your own account; no Iris checkout needed). The current plugin API is `0.0.3` (Iris v0.0.43): `api_version` must match it exactly, and the SDK is `iris-plugin-sdk = "0.0.3"`. Ideas and questions go to [Discussions](https://github.com/iris-plugins/.github/discussions).
+- **Listing it in the community directory**: keep the repository in your own account. Add an entry to [`registry.json`](registry.json) and open a PR; CI checks the fields with the same rules as Iris and checks that the repository is public, licensed and has a release with `<id>-v<version>.irisplugin` plus `SHA256SUMS`. Requirements: OSI license, an ID outside `iris.*`, least-privilege permissions, and a README listing features, permission rationale and verified platforms. Set `api_version` to `0.0.3` and `min_iris_version` to `0.0.43`, and update both with a PR when the plugin API changes. Iris v0.0.29 and earlier only show entries under `iris-plugins`; later versions show all of them.
 - **Co-maintaining**: issues labelled `good first issue` / `help wanted` are open to claim. After a few merged PRs you can ask to become a co-maintainer of that plugin.
