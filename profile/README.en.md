@@ -23,7 +23,7 @@
 
 [Iris](https://github.com/Alpenl/iris) is an mpv-based photo, video and audio player for macOS and Windows. This organization hosts its community plugins and themes. Each plugin lives in its own repository, compiles to WebAssembly and runs in a sandbox, and only after you approve its permissions.
 
-Everything listed here needs **Iris v0.0.43** or later (plugin API `0.0.3`). After upgrading Iris, update your plugins in **Settings → Plugins**. Don't uninstall them first: updating keeps your accounts and settings.
+Everything listed here needs **Iris v0.0.43** or later (plugin API `0.0.3`) and works on v0.0.59 without an update. After upgrading Iris from v0.0.42 or earlier, update your plugins in **Settings → Plugins**. Don't uninstall them first: updating keeps your accounts and settings.
 
 ## Plugins and themes
 
