@@ -32,7 +32,7 @@ Everything listed here needs **Iris v0.0.43** or later (plugin API `0.0.3`). Aft
 | Plugin | What it does | Version |
 |---|---|:-:|
 | **[Bilibili](https://github.com/iris-plugins/iris-plugin-bilibili)** | QR sign-in; recommendations, trending, feed, favorites, bangumi and live; DASH quality and codec selection, CC subtitles, live danmaku, resume playback | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-bilibili?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-bilibili/releases/latest) |
-| **[Hongguo Drama](https://github.com/iris-plugins/iris-plugin-hongguo)** | Poster library, charts and genres; full episode lists with resume; portrait, landscape and immersive binge presets; QR sign-in with synced favorites | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-hongguo?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-hongguo/releases/latest) |
+| **[Hongguo Drama](https://github.com/iris-plugins/iris-plugin-hongguo)** | Poster library, charts and genres; full episode lists with resume; portrait, landscape and immersive binge layouts; QR sign-in with synced favorites | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-hongguo?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-hongguo/releases/latest) |
 | **[YouTube](https://github.com/iris-plugins/iris-plugin-youtube)** | Open links directly, up to 4K60; live streams, multi-language subtitles, chapters and SponsorBlock segment skipping | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-youtube?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-youtube/releases/latest) |
 | **[Baidu Netdisk](https://github.com/iris-plugins/iris-plugin-baidupan)** | QR, cookie or OAuth sign-in; full drive browsing plus video, photo and audio views; original-quality links or transcoded HLS, with subtitles from the same folder | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-baidupan?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-baidupan/releases/latest) |
 
@@ -40,7 +40,7 @@ Everything listed here needs **Iris v0.0.43** or later (plugin API `0.0.3`). Aft
 
 | Theme | Style | Version |
 |---|---|:-:|
-| **[Slate](https://github.com/iris-plugins/iris-plugin-slate)** | Cool-grey, square-cornered dark theme; fully declarative, runs no plugin code | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-slate?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-slate/releases/latest) |
+| **[Slate](https://github.com/iris-plugins/iris-plugin-slate)** | Cool-gray, square-cornered dark theme; fully declarative, runs no plugin code | [![](https://img.shields.io/github/v/release/iris-plugins/iris-plugin-slate?style=flat-square&label=&color=1F2430)](https://github.com/iris-plugins/iris-plugin-slate/releases/latest) |
 
 ## Install
 
@@ -75,7 +75,7 @@ Keep the repository in your own account. To appear in the Iris community directo
 ## Get involved
 
 - **Ideas and requests**: post in [Discussions](https://github.com/iris-plugins/.github/discussions).
-- **Pick up work**: issues labelled [`good first issue`](https://github.com/search?q=org%3Airis-plugins+label%3A%22good+first+issue%22+state%3Aopen&type=issues) are open to claim.
+- **Pick up work**: issues labeled [`good first issue`](https://github.com/search?q=org%3Airis-plugins+label%3A%22good+first+issue%22+state%3Aopen&type=issues) are open to claim.
 - **Maintain**: every plugin here currently has one maintainer; the Bilibili and YouTube plugins are looking for co-maintainers.
 - **No code needed**: translations, docs fixes and testing new releases all help.
 
