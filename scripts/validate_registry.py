@@ -13,29 +13,35 @@ blocks the merge.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import io
 import json
 import os
 import re
 import sys
 import urllib.error
 import urllib.request
+import zipfile
 
 MAX_BYTES = 512 * 1024
 MAX_ENTRIES = 256
 TOP_KEYS = {"schema_version", "updated_at", "entries"}
 ENTRY_KEYS = {
     "id", "name", "name_en", "summary", "summary_en", "kind", "github_spec",
-    "author", "tags", "homepage", "min_iris_version", "api_version", "permissions_hint",
+    "author", "tags", "homepage", "min_iris_version", "api_version", "permissions_hint", "dependencies",
 }
-REQUIRED = {"id", "name", "summary", "kind", "github_spec"}
+REQUIRED = {"id", "name", "summary", "kind", "github_spec", "api_version"}
 KINDS = {"theme", "source", "tool"}
 CAPABILITIES = {
     "read_state", "control_playback", "media_source", "url_resolver", "media_enhance",
     "annotations", "secrets", "notifications", "ui_sidebar", "ui_status", "ui_overlay",
+    "ui_dock_panel", "ui_text_changes", "insert_video_frame", "read_subtitle_cue",
+    "transcribe_audio", "read_media_audio", "read_local_files", "upload_selection",
+    "read_chapters", "subtitle_translate",
     "ui_toolbar", "ui_modal", "ui_theme", "net_http", "net_ws", "net_tcp",
 }
-BIDI = {0x061C, 0x200E, 0x200F, *range(0x202A, 0x202F), *range(0x2066, 0x206A)}
-SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
+BIDI = {0xFEFF, 0x061C, 0x200E, 0x200F, *range(0x202A, 0x202F), *range(0x2066, 0x206A)}
+SEMVER = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")
 # The directory accepts `owner/repo` with an optional `#tag` / `@tag` pin.
 GH_NAME = r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})"
 SPEC = re.compile(rf"^(?:github:)?({GH_NAME})/([A-Za-z0-9._-]{{1,100}})(?:[#@]([A-Za-z0-9._+-]{{1,128}}))?$")
@@ -60,7 +66,7 @@ def text(where: str, value, limit: int) -> str:
     if len(value.encode()) > limit:
         raise Invalid(f"{where}: longer than {limit} bytes")
     for ch in value:
-        if ord(ch) < 0x20 or ord(ch) == 0x7F or ord(ch) in BIDI:
+        if ord(ch) < 0x20 or 0x7F <= ord(ch) <= 0x9F or ord(ch) in BIDI:
             raise Invalid(f"{where}: contains a control or bidi character (U+{ord(ch):04X})")
     return value
 
@@ -81,7 +87,54 @@ def valid_id(s: str) -> bool:
     return True
 
 
-def check_entry(e: dict) -> tuple[str, str, str, str | None]:
+def version(where: str, value) -> tuple[int, ...]:
+    if not SEMVER.fullmatch(text(where, value, 32)):
+        raise Invalid(f"{where}: expected major.minor.patch")
+    numbers = tuple(map(int, value.split(".")))
+    if max(numbers) >= 2**64:
+        raise Invalid(f"{where}: version component out of range")
+    return numbers
+
+
+def check_dependencies(entry: dict) -> None:
+    eid = entry["id"]
+    items = entry.get("dependencies", [])
+    if not isinstance(items, list) or len(items) > 8:
+        raise Invalid(f"{eid}: expected at most 8 optional dependencies")
+    if items and version(eid, entry["api_version"]) < (0, 1, 7):
+        raise Invalid(f"{eid}: dependencies need API 0.1.7")
+    seen = {eid.lower()}
+    for dep in items:
+        if not isinstance(dep, dict) or set(dep) - {
+            "id", "github_spec", "min_version", "feature", "feature_en", "contract"
+        }:
+            raise Invalid(f"{eid}: invalid dependency fields")
+        key = text(f"{eid}.dependency.id", dep.get("id"), 64).lower()
+        if not dep["id"].isascii() or not valid_id(key) or key in seen:
+            raise Invalid(f"{eid}: invalid, duplicate or self dependency")
+        seen.add(key)
+        if key.startswith("iris."):
+            if "github_spec" in dep:
+                raise Invalid(f"{key}: built-in dependencies have no repository")
+        else:
+            source = text(f"{key}.github_spec", dep.get("github_spec"), 140)
+            match = re.fullmatch(rf"({GH_NAME})/([A-Za-z0-9._-]{{1,100}})", source)
+            if (not match or "--" in match[1] or match[1].endswith("-")
+                    or match[2] in (".", "..") or match[2].lower().endswith(".git")):
+                raise Invalid(f"{key}: expected unpinned owner/repo")
+        version(f"{key}.min_version", dep.get("min_version"))
+        text(f"{key}.feature", dep.get("feature"), 120)
+        if "feature_en" in dep:
+            text(f"{key}.feature_en", dep["feature_en"], 120)
+        if "contract" in dep:
+            c = dep["contract"]
+            if (not isinstance(c, dict) or set(c) != {"id", "version"}
+                    or not isinstance(c["id"], str) or not valid_id(c["id"])
+                    or type(c["version"]) is not int or not 1 <= c["version"] <= 65535):
+                raise Invalid(f"{key}: invalid delivery contract")
+
+
+def check_entry(e: dict) -> tuple[dict, str, str, str | None]:
     if not isinstance(e, dict):
         raise Invalid("entry is not an object")
     eid = e.get("id", "?")
@@ -117,15 +170,16 @@ def check_entry(e: dict) -> tuple[str, str, str, str | None]:
         if not re.match(r"^https://[^/@\s]+(/\S*)?$", hp):
             raise Invalid(f"{eid}: homepage must be an https:// URL without credentials")
     for key in ("min_iris_version", "api_version"):
-        if key in e and not SEMVER.match(text(f"{eid}.{key}", e[key], 32)):
-            raise Invalid(f"{eid}: {key} must be major.minor.patch")
+        if key in e:
+            version(f"{eid}.{key}", e[key])
+    check_dependencies(e)
     caps = e.get("permissions_hint", [])
     if not isinstance(caps, list) or any(c not in CAPABILITIES for c in caps):
         raise Invalid(f"{eid}: permissions_hint has an unknown capability")
-    return eid, m.group(1), m.group(2), m.group(3)
+    return e, m.group(1), m.group(2), m.group(3)
 
 
-def validate(raw: bytes) -> list[tuple[str, str, str, str | None]]:
+def validate(raw: bytes) -> list[tuple[dict, str, str, str | None]]:
     if len(raw) > MAX_BYTES:
         raise Invalid(f"registry is larger than {MAX_BYTES} bytes")
     doc = json.loads(raw, object_pairs_hook=no_dup_keys)
@@ -134,8 +188,8 @@ def validate(raw: bytes) -> list[tuple[str, str, str, str | None]]:
     unknown = set(doc) - TOP_KEYS
     if unknown:
         raise Invalid(f"unknown top-level field(s) {sorted(unknown)}")
-    if doc.get("schema_version") != 1:
-        raise Invalid("schema_version must be 1")
+    if type(doc.get("schema_version")) is not int or doc["schema_version"] != 2:
+        raise Invalid("schema_version must be 2")
     if "updated_at" in doc:
         text("updated_at", doc["updated_at"], 64)
     entries = doc.get("entries")
@@ -144,9 +198,9 @@ def validate(raw: bytes) -> list[tuple[str, str, str, str | None]]:
     out, seen = [], set()
     for e in entries:
         row = check_entry(e)
-        if row[0] in seen:
-            raise Invalid(f"duplicate id `{row[0]}`")
-        seen.add(row[0])
+        if e["id"].lower() in seen:
+            raise Invalid(f"duplicate id `{e['id']}`")
+        seen.add(e["id"].lower())
         out.append(row)
     return out
 
@@ -162,7 +216,36 @@ def gh(path: str):
         return json.load(resp)
 
 
-def check_online(eid: str, owner: str, repo: str, tag: str | None) -> list[str]:
+def download(url: str, limit: int) -> bytes:
+    # Public release files never need the GitHub API credential.
+    with urllib.request.urlopen(url, timeout=60) as response:
+        data = response.read(limit + 1)
+    if len(data) > limit:
+        raise Invalid("release asset exceeds size limit")
+    return data
+
+
+def check_archive(entry: dict, archive: bytes, name: str, sums: str) -> None:
+    digest = hashlib.sha256(archive).hexdigest()
+    hashes = re.findall(rf"^([a-f0-9]{{64}})[ \t]+\*?{re.escape(name)}\r?$", sums, re.M)
+    if hashes != [digest]:
+        raise Invalid("missing, ambiguous or mismatched SHA256SUMS")
+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
+        files = [item for item in z.infolist() if item.filename == "plugin.json"]
+        if len(files) != 1 or files[0].file_size > MAX_BYTES:
+            raise Invalid("expected one bounded plugin.json")
+        manifest = json.loads(z.read(files[0]), object_pairs_hook=no_dup_keys)
+    if not isinstance(manifest, dict) or any(
+        manifest.get(key) != entry[key] for key in ("id", "api_version")
+    ) or name != f"{entry['id']}-v{manifest.get('version')}.irisplugin":
+        raise Invalid("release identity, filename or API differs from directory")
+    check_dependencies(manifest)
+    if manifest.get("dependencies", []) != entry.get("dependencies", []):
+        raise Invalid("release dependencies differ from directory")
+
+
+def check_online(entry: dict, owner: str, repo: str, tag: str | None) -> list[str]:
+    eid = entry["id"]
     problems = []
     try:
         meta = gh(f"/repos/{owner}/{repo}")
@@ -178,11 +261,16 @@ def check_online(eid: str, owner: str, repo: str, tag: str | None) -> list[str]:
         rel = gh(f"/repos/{owner}/{repo}/releases/" + (f"tags/{tag}" if tag else "latest"))
     except urllib.error.HTTPError as err:
         return problems + [f"{eid}: no published release (HTTP {err.code})"]
-    names = [a["name"] for a in rel.get("assets", [])]
-    if "SHA256SUMS" not in names:
-        problems.append(f"{eid}: release {rel.get('tag_name')} has no SHA256SUMS")
-    if not any(n.startswith(f"{eid}-v") and n.endswith(".irisplugin") for n in names):
-        problems.append(f"{eid}: release {rel.get('tag_name')} has no `{eid}-v<version>.irisplugin`")
+    assets = {a["name"]: a["browser_download_url"] for a in rel.get("assets", [])}
+    packages = [n for n in assets if re.fullmatch(rf"{re.escape(eid)}-v[0-9.]+\.irisplugin", n)]
+    if "SHA256SUMS" not in assets or len(packages) != 1:
+        return problems + [f"{eid}: expected SHA256SUMS and one versioned plugin archive"]
+    try:
+        name = packages[0]
+        sums = download(assets["SHA256SUMS"], 65536).decode()
+        check_archive(entry, download(assets[name], 64 << 20), name, sums)
+    except (OSError, Invalid, ValueError, zipfile.BadZipFile) as error:
+        problems.append(f"{eid}: {error}")
     return problems
 
 
