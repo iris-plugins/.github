@@ -8,8 +8,8 @@ from validate_registry import Invalid, check_archive, validate
 
 
 def dependency():
-    return dict(id="community.study", github_spec="iris-plugins/iris-plugin-study",
-                min_version="0.1.0", feature="记到笔记", contract=dict(id="notes.append", version=1))
+    return dict(id="iris.notes", min_version="0.1.8", feature="记到通用笔记",
+                contract=dict(id="notes.append", version=1))
 
 
 def entry():
@@ -27,8 +27,13 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(len(validate(directory(entry()))), 1)
         builtin = dict(id="iris.guides", min_version="0.1.0", feature="参考线")
         self.assertTrue(validate(directory(dict(entry(), dependencies=[builtin]))))
-        for delta in (dict(id="COMMUNITY.Minutes"), dict(github_spec="bad--user/repo"),
-                      dict(github_spec="user/repo#tag"), dict(feature="a"*121), dict(feature_en=None),
+        companion = dict(id="vendor.stats", github_spec="vendor/stats", min_version="0.1.0", feature="统计")
+        self.assertTrue(validate(directory(dict(entry(), dependencies=[companion]))))
+        for repo in ("bad--user/repo", "user/repo#tag"):
+            with self.assertRaises(Invalid):
+                validate(directory(dict(entry(), dependencies=[dict(companion, github_spec=repo)])))
+        for delta in (dict(id="COMMUNITY.Minutes", github_spec="vendor/minutes"),
+                      dict(github_spec="vendor/notes"), dict(feature="a"*121), dict(feature_en=None),
                       dict(min_version="01.2.3"), dict(contract=dict(id="notes.append", version=True)),
                       dict(contract=dict(id="notes.append", version=65536)), dict(unknown=1)):
             with self.subTest(delta=delta), self.assertRaises(Invalid):
@@ -37,8 +42,8 @@ class RegistryTests(unittest.TestCase):
     def test_limits_and_version(self):
         for doc in [directory(entry(), 1), directory(entry(), 2.0),
                     directory(dict(entry(), api_version="0.1.6")),
-                    directory(dict(entry(), dependencies=[dependency(), dict(dependency(), id="COMMUNITY.study")])),
-                    directory(dict(entry(), dependencies=[dict(dependency(), id=f"tool{i}") for i in range(9)]))]:
+                    directory(dict(entry(), dependencies=[dependency(), dict(dependency(), id="IRIS.notes")])),
+                    directory(dict(entry(), dependencies=[dict(dependency(), id=f"iris.tool{i}") for i in range(9)]))]:
             with self.assertRaises(Invalid):
                 validate(doc)
 

@@ -87,6 +87,6 @@
 
 ## 可选依赖 / Optional dependencies
 
-目录使用 `schema_version` 2。插件声明了 `dependencies` 时，请把发布包里完整的数组原样写入目录。声明至少需要接口 0.1.7，交付文本需要 0.1.8。社区依赖必须指定不带版本标签的 `owner/repo`，内嵌插件省略仓库。用户在下载前可看到配套功能，安装和授权仍以各包自己的审核窗口为准。
+目录使用 `schema_version` 2。插件声明了 `dependencies` 时，请把发布包里完整的数组原样写入目录。声明至少需要接口 0.1.7，交付文本需要 0.1.8。社区依赖必须指定不带版本标签的 `owner/repo`，内嵌插件与本体通用笔记目标 `iris.notes` 省略仓库。影音纪要使用 `notes.append` v1，最低接口为 `0.1.8`，无需另列笔记插件。用户在下载前可看到配套功能，安装和授权仍以各包自己的审核窗口为准。
 
-Use schema 2. Copy the complete `dependencies` array from the published package, in order. The online check verifies SHA256SUMS and compares the archive identity, API and optional dependencies. Each package requires separate approval.
+Use schema 2. Copy the complete `dependencies` array from the published package, in order. The online check verifies SHA256SUMS and compares the archive identity, API and optional dependencies. Each package requires separate approval. The built-in general notes target `iris.notes` uses `notes.append` v1 with `min_version` set to `0.1.8`. Omit `github_spec` and do not list a separate notes package.
