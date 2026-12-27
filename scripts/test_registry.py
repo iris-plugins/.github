@@ -25,6 +25,9 @@ def directory(row, schema=2):
 class RegistryTests(unittest.TestCase):
     def test_optional_dependencies(self):
         self.assertEqual(len(validate(directory(entry()))), 1)
+        self.assertTrue(validate(directory(dict(entry(), api_version="0.0.9"))))
+        with self.assertRaises(Invalid):
+            validate(directory(dict(entry(), api_version="0.0.8")))
         builtin = dict(id="iris.guides", min_version="0.1.0", feature="参考线")
         self.assertTrue(validate(directory(dict(entry(), dependencies=[builtin]))))
         companion = dict(id="vendor.stats", github_spec="vendor/stats", min_version="0.1.0", feature="统计")

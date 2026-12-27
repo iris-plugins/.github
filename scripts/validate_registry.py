@@ -101,7 +101,8 @@ def check_dependencies(entry: dict) -> None:
     items = entry.get("dependencies", [])
     if not isinstance(items, list) or len(items) > 8:
         raise Invalid(f"{eid}: expected at most 8 optional dependencies")
-    if items and version(eid, entry["api_version"]) < (0, 1, 7):
+    api = version(eid, entry["api_version"])
+    if items and not ((0, 1, 7) <= api <= (0, 1, 8) or (0, 0, 9) <= api < (0, 1, 0)):
         raise Invalid(f"{eid}: dependencies need API 0.1.7")
     seen = {eid.lower()}
     for dep in items:
